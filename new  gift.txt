@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Gift Cards</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap');
+
+    * {bm, 
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #0f0c29;
+      background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+      min-height: 100vh;
+      padding: 50px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background Blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 400px;
+      height: 400px;
+      background: #f093fb;
+      top: -100px;
+      left: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: #4facfe;
+      bottom: -150px;
+      right: -150px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, 50px) scale(1.1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .main-header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .main-header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 35px;
+    }
+
+    .gift-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: cardRise 0.8s ease backwards;
+      position: relative;
+    }
+
+    .gift-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gift-card:hover::before {
+      opacity: 1;
+    }
+
+    .gift-card:nth-child(1) { animation-delay: 0.1s; color: #f5576c; }
+    .gift-card:nth-child(2) { animation-delay: 0.2s; color: #4facfe; }
+    .gift-card:nth-child(3) { animation-delay: 0.3s; color: #43e97b; }
+    .gift-card:nth-child(4) { animation-delay: 0.4s; color: #fa709a; }
+    .gift-card:nth-child(5) { animation-delay: 0.5s; color: #a18cd1; }
+    .gift-card:nth-child(6) { animation-delay: 0.6s; color: #ffd89b; }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(60px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gift-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5), 
+                  0 0 40px currentColor;
+      border-color: currentColor;
+    }
+
+    .card-banner {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, currentColor 0%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .card-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .banner-content {
+      position: absolute;
+      bottom: 20px;
+      left: 25px;
+      right: 25px;
+      z-index: 2;
+    }
+
+    .banner-content h2 {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      margin-bottom: 5px;
+    }
+
+    .banner-content .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .card-content {
+      padding: 30px;
+    }
+
+    .media-box {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .media-box h4 {
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .media-box h4::before {
+      content: '';
+      width: 3px;
+      height: 15px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    img, video {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+
+    img:hover, video:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    video {
+      background: #000;
+      max-height: 220px;
+    }
+
+    .text-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+
+    .text-box p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .text-box strong {
+      color: white;
+      font-weight: 600;
+    }
+
+    .card-action {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .action-btn {
+      display: inline-block;
+      background: currentColor;
+      color: #0f0c29;
+      padding: 14px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px currentColor;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .action-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px currentColor;
+    }
+
+    @media (max-width: 768px) {
+      .main-header h1 { font-size: 42px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-header">
+      <h1>TAYYABA BESTI FOR YOU</h1>
+      <p>HEY BESTI THIS IS YOUR FAST DIGITAL CARD </p>
+    </div>
+
+    <div class="cards-grid">
+      
+      <!-- Card 1 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">FRINDS FOR EVER</span>
+            <h2>Celebration Mode</h2>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Photo Memory</h4>
+            <img src="img3.jpeg" alt="FRIND FOR EVER">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="vide5.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>WORLDEST BEST GIRAL!</strong><br>THUMERE JETNA REPONSABLE OR HARD WORK, aur bhi zyada khushiyan. Tum deserve karte ho sab kuch best!</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Open Gift 🎂</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">TRAVEL</span>
+            <h2>Wanderlust</h2>
+          </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Photo Memory</h4>
+            <img src="img2.jpeg" alt="Travel">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="vide2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>Adventure Awaits!</strong><br>Duniya ghoomne ka plan kab bana rahe ho? Next trip saath chalein?</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Explore ✈️</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">FRIENDSHIP</span>
+            <h2>Squad Goals</h2>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Photo Memory</h4>
+            <img src="img3 - Copy.jpeg" alt="Friends">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="vide2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>Yaari Forever!</strong><br>Tum jaise dost kismat se milte hain. Thanks for being you ❤️</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Cherish 🤝</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">SUCCESS</span>
+            <h2>Level Up</h2>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Photo Memory</h4>
+            <img src="img6.jpeg" alt="Success">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="vide3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>You Did It!</strong><br>Mehnat ka phal meetha hota hai. Proud moment! Aur bhi milestones baaki hain.</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Celebrate 🏆</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">GRATITUDE</span>
+            <h2>Thank You</h2>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Photo Memory</h4>
+            <img src="img2.jpeg" alt="Thanks">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="viseo3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>Dil Se Shukriya!</strong><br>Tumhare support ke bina ye possible nahi tha. Hamesha grateful rahunga.</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Appreciate 🙏</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="gift-card">
+        <div class="card-banner">
+          <div class="banner-content">
+            <span class="tag">SPECIAL</span>
+            <h2>Just Because</h2>
+          </div>
+        <div class="card-content">
+          <div class="media-box">
+            <h4>Phto Memory </h4>
+              <img src="download (2).jfif"  alt="Surprise">
+          </div>
+          <div class="media-box">
+            <h4>Video Message</h4>
+            <video controls>
+              <source src="video2.mp4"  type="video/mp4" >
+            </video>
+          </div>
+          <div class="text-box">
+            <p><strong>No Reason Needed!</strong><br>Bas yun hi tumhe khush dekhne ke liye. Smile karo, you deserve it 😊</p>
+          </div>
+          <div class="card-action">
+            <a href="#" class="action-btn">Smile 😄</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
